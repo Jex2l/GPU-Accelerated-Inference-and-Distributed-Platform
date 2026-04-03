@@ -1,0 +1,1 @@
+from .baselines.baseline_attention import manual_attention

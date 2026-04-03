@@ -1,0 +1,24 @@
+defaults:
+  support_head_dims: [64, 128]
+  max_seq_len: 2048
+  candidate_configs:
+    - {block_m: 64,  block_n: 64,  num_warps: 4, num_stages: 2}
+    - {block_m: 64,  block_n: 128, num_warps: 4, num_stages: 3}
+    - {block_m: 128, block_n: 64,  num_warps: 8, num_stages: 2}
+    - {block_m: 128, block_n: 128, num_warps: 8, num_stages: 3}
+  recommended:
+    short_sequences:
+      block_m: 64
+      block_n: 64
+      num_warps: 4
+      num_stages: 2
+    long_sequences:
+      block_m: 128
+      block_n: 64
+      num_warps: 8
+      num_stages: 2
+    long_sequences_bf16:
+      block_m: 128
+      block_n: 128
+      num_warps: 8
+      num_stages: 3

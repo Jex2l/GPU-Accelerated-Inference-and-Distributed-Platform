@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+*.o
+*.a
+
+# Benchmark outputs
+benchmarks/results/**/*.csv
+benchmarks/results/**/*.json
+benchmarks/results/**/*.md
+benchmarks/plots/**/*.png
+profiling/**/*.qdrep
+profiling/**/*.nsys-rep
+profiling/**/*.ncu-rep
+profiling/**/*.json
+profiling/**/*.txt
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/

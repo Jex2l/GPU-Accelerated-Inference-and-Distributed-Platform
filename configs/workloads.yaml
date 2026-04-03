@@ -1,0 +1,72 @@
+metadata:
+  project_name: ML Systems Optimization Suite
+  target_hardware: "Primary: 1x or 4x NVIDIA A100 40GB; Stretch: H100/H200"
+  inference_goal_tokens_per_sec_improvement: 1.8
+  inference_goal_p95_latency_reduction: 0.37
+  training_goal_throughput_gain: 0.52
+  default_num_heads: 8
+  default_warmup: 25
+  default_iterations: 100
+
+workloads:
+  smoke:
+    - name: smoke_s128_b1_h8_d64_fp16_causal
+      batch_size: 1
+      num_heads: 8
+      seq_len: 128
+      head_dim: 64
+      dtype: fp16
+      causal: true
+    - name: smoke_s256_b2_h8_d64_fp16_noncausal
+      batch_size: 2
+      num_heads: 8
+      seq_len: 256
+      head_dim: 64
+      dtype: fp16
+      causal: false
+
+  standard:
+    - name: std_s512_b2_h8_d64_fp16_causal
+      batch_size: 2
+      num_heads: 8
+      seq_len: 512
+      head_dim: 64
+      dtype: fp16
+      causal: true
+    - name: std_s1024_b4_h8_d64_fp16_causal
+      batch_size: 4
+      num_heads: 8
+      seq_len: 1024
+      head_dim: 64
+      dtype: fp16
+      causal: true
+    - name: std_s1024_b4_h8_d64_bf16_causal
+      batch_size: 4
+      num_heads: 8
+      seq_len: 1024
+      head_dim: 64
+      dtype: bf16
+      causal: true
+    - name: std_s512_b2_h8_d128_fp16_noncausal
+      batch_size: 2
+      num_heads: 8
+      seq_len: 512
+      head_dim: 128
+      dtype: fp16
+      causal: false
+
+  stretch:
+    - name: stretch_s2048_b2_h8_d128_fp16_causal
+      batch_size: 2
+      num_heads: 8
+      seq_len: 2048
+      head_dim: 128
+      dtype: fp16
+      causal: true
+    - name: stretch_s2048_b1_h16_d64_bf16_causal
+      batch_size: 1
+      num_heads: 16
+      seq_len: 2048
+      head_dim: 64
+      dtype: bf16
+      causal: true
